@@ -84,6 +84,20 @@ Total: 5 234 vértices, 7 720 triángulos. Par de alas simétricas con membrana 
 - `legendary_spread` (3 s, loop) — las alas se pliegan completamente, se despliegan de golpe y vuelven a plegarse
 - `showcase_spin` (4 s, loop) — todo el par de alas rota 360° alrededor de su eje Y
 
+## Especificaciones del modelo Blood_Glyph_Ethereal.glb
+
+Generado a partir de la parte roja extraída de la imagen original (`assets/red_part.png`), convertida en un glifo de sangre 3D con animaciones etéreas legendarias.
+
+- `assets/models/Blood_Glyph_Ethereal.glb` — glifo `$` extruido con textura de sangre (material líquido-metal), núcleo luminoso, anillo aura, chispas y gotas de sangre orbitando.
+- `tools/build-blood.mjs` — script para regenerar el GLB a partir de `tools/data/blood_contours.json`.
+- `tools/tripo-blood.py` — integración con Tripo3D (requiere `TRIPO_API_KEY`); convierte `red_part.png` en un modelo 3D con textura de sangre.
+
+### Animaciones
+
+- `ethereal_legendary` (4 s, loop) — pulso etéreo: el glifo late y se balancea, la gema escala y gira, el anillo aura rota dos vueltas, chispas y gotas de sangre orbitan.
+- `blood_pulse` (2,6 s, loop) — latido de sangre (escala del glifo y la gema).
+- `legendary_spin` (4 s, loop) — rotación completa 360° sobre su eje Y.
+
 ## Integración rápida
 
 - Three.js: cargar `assets/models/Pendant.glb` o `assets/models/Wings_Evil_Ethereal.glb` con `GLTFLoader`; los clips aparecen en `gltf.animations`.
