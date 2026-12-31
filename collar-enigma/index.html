@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collar Enigma</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="overlay">Collar Enigma — haz clic para activar la risa malvada</div>
+<header>
+  <h1>COLLAR <span class="sig">$6</span> ENIGMA</h1>
+  <p>Objeto 3D con dije fusionado, material metálico y animaciones interactivas</p>
+</header>
+<nav id="controls">
+  <button id="btn-laugh">Risa malvada</button>
+  <button id="btn-open">Abrir eslabón</button>
+  <button id="btn-close">Cerrar eslabón</button>
+  <button id="btn-cycle">Ciclo eslabón (loop)</button>
+  <button id="btn-legendary">Etéreo legendario</button>
+</nav>
+<div id="app"></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
