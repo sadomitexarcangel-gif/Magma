@@ -8,6 +8,7 @@ import {
   FOOD_COLLECT_PRICES,
   FOOD_COLLECT_VALUES,
   FOOD_COLLECT_XP,
+  MAX_PLAYER_LEVEL,
   STARTER_ITEMS,
   applyPacketCommands,
   applyPacketCommandsWithResults,
@@ -420,4 +421,21 @@ test('all island expansions are unlocked by default and dragons progress through
   const rocky = evolved.dragons?.find((d) => d.id === 1);
   assert.equal(rocky?.xp, 24);
   assert.equal(rocky?.level, 7);
+});
+
+test('player max level is 999 in game config and player info payloads', () => {
+  assert.equal(MAX_PLAYER_LEVEL, 999);
+
+  const config = buildGameConfigPayload('5.1.1');
+  const globals = config.globals as Record<string, { value: unknown }>;
+  assert.equal(globals.MAX_LEVEL.value, 999);
+
+  const configLevels = config.levels as Array<{ level: number; xp_required: number }>;
+  assert.equal(configLevels.length, 999);
+  assert.equal(configLevels[0].level, 1);
+  assert.equal(configLevels[998].level, 999);
+  assert.equal(configLevels[998].xp_required, 998 * 250);
+
+  const info = buildPlayerInfoPayload({ ...createInitialPlayerState(), level: 1500 });
+  assert.equal((info.playerInfo as { level: number }).level, 999);
 });

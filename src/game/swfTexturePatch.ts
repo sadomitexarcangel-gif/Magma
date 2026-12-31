@@ -265,6 +265,58 @@ function buildWidescreenHudPatch(origCode: Buffer): Buffer {
   return Buffer.concat([prefix, extra.finish(), origCode.subarray(192)]);
 }
 
+const MAX_LEVEL_GETTER_MID = 3687;
+const REFRESH_STATS_MID = 2183;
+
+/**
+ * `managers.§;#X§.get §[+7§` (#3687) returns `Base.Items.§<!I§.length` when the
+ * levels vector is non-empty, ignoring the server `MAX_LEVEL` global. NOP the
+ * ternary so the getter returns the configured `MAX_LEVEL` (999) instead.
+ */
+function buildMaxLevelGetterPatch(origCode: Buffer): Buffer {
+  if (
+    origCode.length !== 90 ||
+    origCode[0] !== 0xd0 ||
+    origCode[1] !== 0x30 ||
+    origCode[0x17] !== 0xd5 || // setlocal1 (MAX_LEVEL config)
+    origCode[0x57] !== 0xd1 || // getlocal1
+    origCode[0x58] !== 0x73 || // convert_i
+    origCode[0x59] !== 0x48 // returnvalue
+  ) {
+    throw new Error(`Unexpected #${MAX_LEVEL_GETTER_MID} layout: len=${origCode.length}`);
+  }
+  const patched = Buffer.from(origCode);
+  for (let i = 0x18; i <= 0x56; i++) {
+    patched[i] = 0x02; // nop
+  }
+  return patched;
+}
+
+/**
+ * `GUI.§+%F§.refreshStats` (#2183) shows "MAX" whenever
+ * `level >= maxLevel || nextXpRequired == -1 || xp >= nextXpRequired`.
+ * The last clause makes the HUD show MAX prematurely when a large XP gain
+ * temporarily leaves xp above the next threshold. Keep only `level < maxLevel`.
+ */
+function buildRefreshStatsMaxPatch(origCode: Buffer): Buffer {
+  if (
+    origCode.length !== 585 ||
+    origCode[0x125] !== 0xad || // lessthan (level < maxLevel)
+    origCode[0x126] !== 0x2a || // dup
+    origCode[0x15b] !== 0x12 || // iffalse -> MAX branch
+    origCode[0x15c] !== 0x50 ||
+    origCode[0x15d] !== 0x00 ||
+    origCode[0x15e] !== 0x00
+  ) {
+    throw new Error(`Unexpected #${REFRESH_STATS_MID} layout: len=${origCode.length}`);
+  }
+  const patched = Buffer.from(origCode);
+  for (let i = 0x126; i <= 0x15a; i++) {
+    patched[i] = 0x02; // nop
+  }
+  return patched;
+}
+
 function patchDoAbc(abc: Buffer): Buffer {
   let p = 4; // minor + major
   // ints
@@ -370,6 +422,8 @@ function patchDoAbc(abc: Buffer): Buffer {
   [n, p] = readU30(abc, p);
   let patched6721 = false;
   let patched2273 = false;
+  let patchedMaxLevel = false;
+  let patchedRefreshStats = false;
   const bodyChunks: Buffer[] = [];
   let cursor = 0;
 
@@ -435,6 +489,42 @@ function patchDoAbc(abc: Buffer): Buffer {
       bodyChunks.push(abc.subarray(cursor, entryStart), newEntry);
       cursor = entryEnd;
       patched2273 = true;
+    } else if (midx === MAX_LEVEL_GETTER_MID) {
+      const origCode = abc.subarray(codeStart, codeEnd);
+      const newCode = buildMaxLevelGetterPatch(origCode);
+      const newEntry = Buffer.concat([
+        Buffer.from([
+          ...encodeU30(midx),
+          ...encodeU30(maxStack),
+          ...encodeU30(localCount),
+          ...encodeU30(initScope),
+          ...encodeU30(maxScope),
+          ...encodeU30(newCode.length),
+        ]),
+        newCode,
+        abc.subarray(codeEnd, entryEnd),
+      ]);
+      bodyChunks.push(abc.subarray(cursor, entryStart), newEntry);
+      cursor = entryEnd;
+      patchedMaxLevel = true;
+    } else if (midx === REFRESH_STATS_MID) {
+      const origCode = abc.subarray(codeStart, codeEnd);
+      const newCode = buildRefreshStatsMaxPatch(origCode);
+      const newEntry = Buffer.concat([
+        Buffer.from([
+          ...encodeU30(midx),
+          ...encodeU30(maxStack),
+          ...encodeU30(localCount),
+          ...encodeU30(initScope),
+          ...encodeU30(maxScope),
+          ...encodeU30(newCode.length),
+        ]),
+        newCode,
+        abc.subarray(codeEnd, entryEnd),
+      ]);
+      bodyChunks.push(abc.subarray(cursor, entryStart), newEntry);
+      cursor = entryEnd;
+      patchedRefreshStats = true;
     }
   }
   if (!patched6721) {
@@ -442,6 +532,12 @@ function patchDoAbc(abc: Buffer): Buffer {
   }
   if (!patched2273) {
     throw new Error('Could not find method #2273 in Base_sec_5.1.1.swf DoABC2');
+  }
+  if (!patchedMaxLevel) {
+    throw new Error(`Could not find method #${MAX_LEVEL_GETTER_MID} in Base_sec_5.1.1.swf DoABC2`);
+  }
+  if (!patchedRefreshStats) {
+    throw new Error(`Could not find method #${REFRESH_STATS_MID} in Base_sec_5.1.1.swf DoABC2`);
   }
   bodyChunks.push(abc.subarray(cursor));
   return Buffer.concat(bodyChunks);

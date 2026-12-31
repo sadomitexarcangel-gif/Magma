@@ -21,6 +21,22 @@ export {
 
 export const DRAGON_CITY_SERVER_SECRET = 'RGhXbiy4xEeDnSNX1oBG';
 export const DRAGON_CITY_CLIENT_SECRET = 'A8jTJHfoObvbiVM3ibAU';
+export const MAX_PLAYER_LEVEL = 999;
+export const PLAYER_LEVEL_XP_STEP = 250;
+
+export function buildPlayerLevels(): Array<Record<string, unknown>> {
+  return Array.from({ length: MAX_PLAYER_LEVEL }, (_, idx) => ({
+    level: idx + 1,
+    xp: idx * PLAYER_LEVEL_XP_STEP,
+    xp_required: idx * PLAYER_LEVEL_XP_STEP,
+    xp_needed: (idx + 1) * PLAYER_LEVEL_XP_STEP,
+    name: `Level ${idx + 1}`,
+    reward: { g: (idx + 1) * 500, c: idx % 5 === 0 ? 5 : 1 },
+    offer_item: { id: 1011, cost: { c: 5 } },
+    reward_gold: (idx + 1) * 500,
+    reward_cash: idx % 5 === 0 ? 5 : 1,
+  }));
+}
 
 export interface PacketCommand {
   number?: number;
@@ -714,7 +730,7 @@ export function buildGameConfigPayload(version: string): Record<string, unknown>
       TIMER_MISTERYEGG_POPUP: { value: 86400 },
       BREEDING_OPPOSITES: { value: '{}' },
       DRAGON_LIMIT: { value: 500 },
-      MAX_LEVEL: { value: 99 },
+      MAX_LEVEL: { value: MAX_PLAYER_LEVEL },
       XP_PER_FEED: { value: 25 },
       COLLECT_INTERVAL: { value: 60 },
       DAILY_BONUS: { value: [] },
@@ -876,17 +892,7 @@ export function buildGameConfigPayload(version: string): Record<string, unknown>
       WINDOWS_XPROMO: { value: 0 },
       DEITY_WORLD_VISIBLE_MIN_LEVEL: { value: 99 },
     },
-    levels: Array.from({ length: 30 }, (_, idx) => ({
-      level: idx + 1,
-      xp: idx * 250,
-      xp_required: idx * 250,
-      xp_needed: (idx + 1) * 250,
-      name: `Level ${idx + 1}`,
-      reward: { g: (idx + 1) * 500, c: idx % 5 === 0 ? 5 : 1 },
-      offer_item: { id: 1011, cost: { c: 5 } },
-      reward_gold: (idx + 1) * 500,
-      reward_cash: idx % 5 === 0 ? 5 : 1,
-    })),
+    levels: buildPlayerLevels(),
     items: [
       // ==========================================
       // HATCHERIES (1 -> 55 -> 56 -> 57 -> 288)
@@ -3470,7 +3476,7 @@ export function buildPlayerInfoPayload(state: PlayerState): Record<string, unkno
     pic: '',
     pic_square: '',
     xp: state.xp,
-    level: state.level,
+    level: Math.min(MAX_PLAYER_LEVEL, Math.max(1, state.level)),
     gold: state.gold,
     cash: state.cash,
     food: state.food,
