@@ -30,7 +30,7 @@ on:
 jobs:
   build-ipa:
     name: Compile Complete Landscape IPA
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 25
 
     steps:
