@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alas Étrées — Demon Wings Preview</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="overlay">Alas Étrées — haz clic para activar animaciones</div>
+<header>
+  <h1>ALAS <span class="sig">♋</span> ÉTRÉES</h1>
+  <p>Par de alas malignas y etéreas animadas</p>
+</header>
+<nav id="controls">
+  <button id="btn-idle">Idle</button>
+  <button id="btn-flap">Aleteo</button>
+  <button id="btn-pulse">Pulse Étereo</button>
+  <button id="btn-spread">Spread Legendario</button>
+  <button id="btn-spin">Spin</button>
+</nav>
+<div id="app"></div>
+<script type="module" src="main-wings.js"></script>
+</body>
+</html>

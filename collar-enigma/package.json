@@ -5,8 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "node tools/build-assets.mjs && node tools/build-pendant.mjs",
-    "build:pendant": "node tools/build-pendant.mjs"
+    "build": "node tools/build-assets.mjs && node tools/build-pendant.mjs && node tools/build-wings.mjs",
+    "build:pendant": "node tools/build-pendant.mjs",
+    "build:wings": "node tools/build-wings.mjs"
   },
   "keywords": [],
   "author": "",
