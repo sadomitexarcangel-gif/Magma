@@ -16,6 +16,9 @@ Proyecto de demo: collar 3D con dije fusionado `$6`, eslabón de collar que se a
 - `assets/models/Sakura_Mistico.glb` — sakura místico procedural: tronco y ramas orgánicos recursivos con corteza texturizada, ~500 flores de 5 pétalos, 56 pétalos que caen con física horneada, alfombra de pétalos en el suelo, hierba, rocas, linterna de piedra y 30 luciérnagas que parpadean (442 nodos, 215 mallas, 138k tris, 4 animaciones). Texturas procedurales de corteza/suelo/pétalo (color + normal) incrustadas en el GLB.
 - `sakura.html`, `main-sakura.js` — vista previa al anochecer: cielo crepuscular, luna, estrellas, niebla, luz de linterna y halos para las luciérnagas (Three.js por CDN).
 - `tools/build-sakura.mjs` — script para regenerar `Sakura_Mistico.glb`.
+- `assets/models/Terrain_Wildlife_Living.glb` — terreno-isla vivo: 23 000 briznas con morph targets de viento por parches, estanque animado, mariposas, sendero, rocas, tronco y arbustos (129 nodos, 105k tris, 4 animaciones).
+- `terrain.html`, `main-terrain.js` — vista previa diurna del terreno (Three.js por CDN).
+- `tools/build-terrain.mjs` — script para regenerar `Terrain_Wildlife_Living.glb`.
 
 ## Especificaciones del modelo Pendant.glb
 
@@ -123,6 +126,21 @@ Total: 126 873 vértices, 138 338 triángulos, 7 materiales (corteza, pétalo, h
 
 Los ciclos de caída de cada pétalo (6/8/12 s) dividen la duración del clip y las frecuencias del viento son armónicos enteros, así que ningún clip salta al repetir.
 
+## Especificaciones del modelo Terrain_Wildlife_Living.glb
+
+Terreno-isla procedural de 25 × 25 m para juego de vida silvestre, con la hierba viva: 23 000 briznas únicas (altura, inclinación, tono y cabezas de semilla) agrupadas en 52 parches con **morph targets** `WindBend` y `Flutter` — las raíces quedan fijas y solo se doblan las puntas, con ondas de viento que viajan por el campo. Incluye colinas, un sendero de tierra, un estanque con agua, ondas, nenúfares y una flor de loto, juncos con totoras, arbustos con bayas, 220 flores silvestres, rocas, piedras de paso, un tronco caído con hongos y 6 mariposas animadas.
+
+- `assets/models/Terrain_Wildlife_Living.glb` — 129 nodos, 100 mallas, 105k tris, 9 materiales; textura de suelo procedural (color + normal) incrustada y zonas pintadas por vértice (pradera seca/húmeda, sendero, orilla, lodo, roca, estratos del borde).
+- `terrain.html`, `main-terrain.js` — vista previa diurna (cielo matutino, nubes, sol con sombras) con botones por animación.
+- `tools/build-terrain.mjs` — script para regenerar el terreno.
+
+### Animaciones (loops perfectos)
+
+- `grass_wind_idle` (16 s) — brisa: ondas de viento recorriendo los parches de hierba, juncos y arbustos meciéndose, ondas en el estanque y mariposas volando y aleteando con ráfagas de aleteo/glide
+- `spring_gust` (8 s) — ráfaga frontal que crece y cede: la hierba se dobla en una onda que cruza el terreno
+- `wildlife_butterflies` (12 s) — amanecer tranquilo con viento suave y mariposas protagonistas
+- `showcase_spin` (10 s) — giro completo de la isla con la hierba en brisa media
+
 ## Integración rápida
 
 - Three.js: cargar `assets/models/Pendant.glb` o `assets/models/Wings_Evil_Ethereal.glb` con `GLTFLoader`; los clips aparecen en `gltf.animations`.
@@ -135,4 +153,4 @@ Los ciclos de caída de cada pétalo (6/8/12 s) dividen la duración del clip y 
 npm install
 npm run build
 ```
-Usa `npm run build:wings` para regenerar solo las alas y `npm run build:sakura` para el sakura.
+Usa `npm run build:wings` para regenerar solo las alas, `npm run build:sakura` para el sakura y `npm run build:terrain` para el terreno.

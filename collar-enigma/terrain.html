@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terreno que Vive — Wildlife Terrain Preview</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #9db8cc; font-family: 'Segoe UI', system-ui, sans-serif; color: #21301c; }
+  #app { position: fixed; inset: 0; }
+  canvas { display: block; }
+  header { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); text-align: center; pointer-events: none; z-index: 5; }
+  header h1 { font-size: clamp(20px, 3.6vw, 36px); letter-spacing: .3em; font-weight: 300; color: #fdf6e3; text-shadow: 0 1px 3px rgba(60,70,30,.55), 0 0 22px rgba(255,230,160,.5); }
+  header p { margin-top: 5px; font-size: 12px; letter-spacing: .24em; color: #f3ecd4; text-shadow: 0 1px 6px rgba(60,70,30,.6); }
+  #overlay { position: fixed; top: 44%; left: 50%; transform: translate(-50%,-50%); z-index: 6; font-size: 14px; letter-spacing: .25em; color: #fff7dd; text-shadow: 0 1px 10px rgba(70,80,30,.8); transition: opacity .8s; pointer-events: none; }
+  #overlay.hidden { opacity: 0; }
+  nav#controls { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; z-index: 5; }
+  nav#controls button {
+    appearance: none; border: 1px solid rgba(255,250,220,.65); background: rgba(38,54,26,.55); backdrop-filter: blur(8px);
+    color: #fdf6da; padding: 10px 18px; border-radius: 999px; font-size: 13px; letter-spacing: .12em; cursor: pointer; transition: all .25s;
+  }
+  nav#controls button:hover { background: rgba(86,110,44,.65); }
+  nav#controls button.active { background: rgba(150,180,80,.5); border-color: #fff3bf; box-shadow: 0 0 16px rgba(255,240,170,.5); }
+  #hint { position: fixed; bottom: 8px; right: 14px; font-size: 11px; color: rgba(250,245,220,.75); letter-spacing: .12em; z-index: 5; text-shadow: 0 1px 4px rgba(60,70,30,.6); }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="overlay">SEMBRANDO LA PRADERA…</div>
+<header>
+  <h1>TERRENO QUE VIVE</h1>
+  <p>HIERBA · VIENTO · VIDA SILVESTRE</p>
+</header>
+<nav id="controls">
+  <button id="btn-wind" class="active">🌿 Brisa en la Hierba</button>
+  <button id="btn-gust">🍃 Ráfaga</button>
+  <button id="btn-dawn">🦋 Mariposas al Amanecer</button>
+  <button id="btn-spin">🔄 Girar</button>
+</nav>
+<div id="hint">arrastra para orbitar · rueda para acercar</div>
+<script type="module" src="main-terrain.js"></script>
+</body>
+</html>
