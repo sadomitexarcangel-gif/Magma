@@ -5,10 +5,11 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "node tools/build-assets.mjs && node tools/build-pendant.mjs && node tools/build-wings.mjs && node tools/build-blood.mjs",
+    "build": "node tools/build-assets.mjs && node tools/build-pendant.mjs && node tools/build-wings.mjs && node tools/build-blood.mjs && node tools/build-sakura.mjs",
     "build:pendant": "node tools/build-pendant.mjs",
     "build:wings": "node tools/build-wings.mjs",
-    "build:blood": "node tools/build-blood.mjs"
+    "build:blood": "node tools/build-blood.mjs",
+    "build:sakura": "node tools/build-sakura.mjs"
   },
   "keywords": [],
   "author": "",

@@ -13,6 +13,9 @@ Proyecto de demo: collar 3D con dije fusionado `$6`, eslabón de collar que se a
 - `assets/models/Wings_Evil_Ethereal.glb` — par de alas animadas (malignas/etéreas): membranas entre dedos, huesos de tubo, núcleos luminosos y chispas orbitales (55 nodos, 52 mallas, 4 materiales, 5 animaciones).
 - `wings.html`, `main-wings.js` — vista previa web de las alas (Three.js por CDN).
 - `tools/build-wings.mjs` — script para regenerar `Wings_Evil_Ethereal.glb`.
+- `assets/models/Sakura_Mistico.glb` — sakura místico procedural: tronco y ramas orgánicos recursivos con corteza texturizada, ~500 flores de 5 pétalos, 56 pétalos que caen con física horneada, alfombra de pétalos en el suelo, hierba, rocas, linterna de piedra y 30 luciérnagas que parpadean (442 nodos, 215 mallas, 138k tris, 4 animaciones). Texturas procedurales de corteza/suelo/pétalo (color + normal) incrustadas en el GLB.
+- `sakura.html`, `main-sakura.js` — vista previa al anochecer: cielo crepuscular, luna, estrellas, niebla, luz de linterna y halos para las luciérnagas (Three.js por CDN).
+- `tools/build-sakura.mjs` — script para regenerar `Sakura_Mistico.glb`.
 
 ## Especificaciones del modelo Pendant.glb
 
@@ -98,6 +101,28 @@ Generado a partir de la parte roja extraída de la imagen original (`assets/red_
 - `blood_pulse` (2,6 s, loop) — latido de sangre (escala del glifo y la gema).
 - `legendary_spin` (4 s, loop) — rotación completa 360° sobre su eje Y.
 
+## Especificaciones del modelo Sakura_Mistico.glb
+
+Total: 126 873 vértices, 138 338 triángulos, 7 materiales (corteza, pétalo, hoja, suelo, piedra, linterna y luciérnaga). Árbol de ~4,5 m con copa de ~6 m sobre un claro circular de musgo con raíces, rocas, hierba y linterna de piedra (tōrō) encendida.
+
+### Nodos
+
+- `SakuraRoot`
+  - `Trunk` — tronco retorcido con tubérculos (burls), raíces que emergen del suelo y 7 ramas primarias → secundarias → ramitas terminales (71 grupos animados en total):
+    - `Cluster_0..44` — racimos de flores sakura de 5 pétalos con muesca, centros con pistilo, hojas jóvenes (verdes y bronce) y masa floral interior sombreada
+  - `MysticGround`, `PetalLitter` (260 pétalos caídos), `Rock_0..4`, `GrassTuft_0..8`, `StoneLantern` + `LanternGlow` (núcleo encendido)
+  - `PetalFall_0..55` — pétalos individuales con trayectoria horneada
+  - `Firefly_0..29` — luciérnagas con deambulación y parpadeo
+
+### Animaciones (TRS, keyframes densos, todas en loop perfecto)
+
+- `sakura_wind_idle` (24 s) — brisa orgánica: ondas de viento que viajan por la copa (cada rama/cluster se balancea según su posición y profundidad), pétalos que se desprenden de los racimos, planean con aleteo y aterrizan en el suelo, hierba que se dobla y luciérnagas vagas que parpadean
+- `spring_gust` (8 s) — ráfaga: la copa se flexiona x2,7 con una envolvente que crece y cede, pétalos empujados por el viento
+- `fireflies_dusk` (16 s) — anochecer tranquilo: viento suave, pétalos en planeo lento, luciérnagas protagonistas (parpadeo y pulso de la linterna más intensos)
+- `showcase_spin` (10 s) — la escena entera gira 360°
+
+Los ciclos de caída de cada pétalo (6/8/12 s) dividen la duración del clip y las frecuencias del viento son armónicos enteros, así que ningún clip salta al repetir.
+
 ## Integración rápida
 
 - Three.js: cargar `assets/models/Pendant.glb` o `assets/models/Wings_Evil_Ethereal.glb` con `GLTFLoader`; los clips aparecen en `gltf.animations`.
@@ -110,4 +135,4 @@ Generado a partir de la parte roja extraída de la imagen original (`assets/red_
 npm install
 npm run build
 ```
-Usa `npm run build:wings` para regenerar solo las alas.
+Usa `npm run build:wings` para regenerar solo las alas y `npm run build:sakura` para el sakura.
